@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARSENA BIO — Link Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise"></div>
+
+  <!-- AMBIENT GLOW -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">ARSENA <span class="logo-accent">BIO</span></span>
+    </div>
+    <div class="header-right">
+      <span class="badge">Link Generator</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">— Professional Link Page Builder</p>
+    <h1 class="hero-title">Build Your<br/><span class="hero-gradient">Link Bio</span><br/>In Seconds</h1>
+    <p class="hero-sub">Isi data, preview realtime, download HTML. Gratis. Selamanya.</p>
+    <div class="hero-scroll-hint">↓ Mulai di bawah</div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main class="app-container">
+
+    <!-- LEFT: FORM -->
+    <section class="form-panel">
+      <div class="panel-label">01 / KONFIGURASI</div>
+
+      <!-- PROFILE SECTION -->
+      <div class="form-group-block">
+        <div class="block-title">Profil</div>
+
+        <div class="form-row">
+          <label>Username <span class="req">*</span></label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">@</span>
+            <input type="text" id="inp-username" placeholder="arsena" maxlength="30" />
+          </div>
+          <small class="hint">Digunakan sebagai nama file: <span id="filename-preview">arsena.html</span></small>
+        </div>
+
+        <div class="form-row">
+          <label>Nama Tampilan <span class="req">*</span></label>
+          <input type="text" id="inp-name" placeholder="Arsena Luciendra" />
+        </div>
+
+        <div class="form-row">
+          <label>Bio</label>
+          <textarea id="inp-bio" rows="2" placeholder="Developer · Creator · Dreamer"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label>Foto Profil</label>
+          <div class="photo-input-group">
+            <input type="url" id="inp-photo-url" placeholder="https://..." />
+            <span class="or-divider">atau</span>
+            <label class="upload-btn" for="inp-photo-file">
+              <span>Upload</span>
+              <input type="file" id="inp-photo-file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="photo-preview-wrap" id="photo-preview-wrap" style="display:none">
+            <img id="photo-preview-img" src="" alt="preview" />
+            <button class="remove-btn" id="remove-photo">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- APPEARANCE -->
+      <div class="form-group-block">
+        <div class="block-title">Tampilan</div>
+
+        <div class="form-row">
+          <label>Template</label>
+          <div class="theme-picker">
+            <label class="theme-opt" data-theme="dark-neon">
+              <input type="radio" name="theme" value="dark-neon" checked hidden />
+              <div class="theme-swatch neon">
+                <span class="swatch-dot"></span><span class="swatch-dot"></span><span class="swatch-dot"></span>
+              </div>
+              <span>Dark Neon</span>
+            </label>
+            <label class="theme-opt" data-theme="clean-minimal">
+              <input type="radio" name="theme" value="clean-minimal" hidden />
+              <div class="theme-swatch minimal">
+                <span class="swatch-dot"></span><span class="swatch-dot"></span><span class="swatch-dot"></span>
+              </div>
+              <span>Clean Minimal</span>
+            </label>
+            <label class="theme-opt" data-theme="gold-luxury">
+              <input type="radio" name="theme" value="gold-luxury" hidden />
+              <div class="theme-swatch gold">
+                <span class="swatch-dot"></span><span class="swatch-dot"></span><span class="swatch-dot"></span>
+              </div>
+              <span>Gold Luxury</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Background Custom</label>
+          <div class="photo-input-group">
+            <input type="url" id="inp-bg-url" placeholder="URL gambar background..." />
+            <span class="or-divider">atau</span>
+            <label class="upload-btn" for="inp-bg-file">
+              <span>Upload</span>
+              <input type="file" id="inp-bg-file" accept="image/*" hidden />
+            </label>
+          </div>
+          <small class="hint">Jika kosong, menggunakan warna tema</small>
+        </div>
+      </div>
+
+      <!-- LINKS -->
+      <div class="form-group-block">
+        <div class="block-title">Links</div>
+        <div id="links-container"></div>
+        <button class="add-link-btn" id="add-link-btn">
+          <span class="plus-icon">+</span> Tambah Link
+        </button>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="form-actions">
+        <div class="actions-row-top">
+          <button class="btn-ghost" id="btn-export-json" title="Export JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export JSON
+          </button>
+          <label class="btn-ghost" for="inp-import-json" title="Import JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Import JSON
+            <input type="file" id="inp-import-json" accept=".json" hidden />
+          </label>
+          <button class="btn-ghost btn-danger" id="btn-reset" title="Reset">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+            Reset
+          </button>
+        </div>
+
+        <button class="btn-download" id="btn-download">
+          <span class="btn-download-icon">↓</span>
+          Download Linktree
+        </button>
+
+        <!-- DEPLOY SECTION (hidden until download) -->
+        <div class="deploy-section" id="deploy-section">
+          <div class="deploy-separator">
+            <span>File sudah didownload!</span>
+          </div>
+          <div class="deploy-instructions">
+            <div class="deploy-step">
+              <span class="step-num">1</span>
+              <span>Input nama project di halaman deploy</span>
+            </div>
+            <div class="deploy-step">
+              <span class="step-num">2</span>
+              <span>Upload file <strong id="deploy-filename">arsena.html</strong> yang sudah didownload</span>
+            </div>
+            <div class="deploy-step">
+              <span class="step-num">3</span>
+              <span>Klik Deploy & tunggu proses selesai</span>
+            </div>
+            <div class="deploy-step">
+              <span class="step-num">4</span>
+              <span>Website kamu akan online! 🚀</span>
+            </div>
+          </div>
+          <button class="btn-deploy" id="btn-deploy">
+            <span class="deploy-icon">🚀</span>
+            DEPLOY NOW
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RIGHT: PREVIEW -->
+    <section class="preview-panel">
+      <div class="panel-label">02 / PREVIEW REALTIME</div>
+      <div class="preview-device">
+        <div class="device-notch"></div>
+        <div class="preview-frame" id="preview-frame">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+      <p class="preview-hint">Preview otomatis update saat kamu mengisi form</p>
+    </section>
+
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
